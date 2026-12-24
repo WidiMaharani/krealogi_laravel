@@ -259,7 +259,7 @@
     try {
       json = await res.json();
     } catch (e) {
-      throw new Error('Server tidak merespons. Pastikan XAMPP (Apache & MySQL) berjalan dan website dibuka lewat http://localhost/...');
+      throw new Error(`Respon bukan JSON (HTTP ${res.status}). Cek tab Network di browser.`);
     }
     if (!res.ok) throw new Error(json.error || `Permintaan gagal (${res.status}).`);
     return json;
