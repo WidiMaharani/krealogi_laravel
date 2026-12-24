@@ -1,0 +1,2980 @@
+/* =========================================================
+   admin.css - dashboard admin, modal layanan, transisi halaman
+   Dimuat setelah style.css
+   ========================================================= */
+
+/* ---------- 1. TRANSISI HALAMAN ---------- */
+@keyframes pageIn {
+  from { opacity: 0; transform: translateX(18px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes growUp {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+.page:not([hidden]) {
+  animation: pageIn 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.page:not([hidden]) .section,
+.page:not([hidden]) .page-hero,
+.page:not([hidden]) .appt-header {
+  animation: riseIn 0.6s ease both;
+}
+
+.page:not([hidden]) .section:nth-of-type(2) { animation-delay: 0.08s; }
+.page:not([hidden]) .section:nth-of-type(3) { animation-delay: 0.16s; }
+
+/* Transisi antar halaman (View Transitions API) */
+::view-transition-old(root) {
+  animation: 0.22s ease both fadeOutShift;
+}
+
+::view-transition-new(root) {
+  animation: 0.38s cubic-bezier(0.2, 0.7, 0.2, 1) both fadeInShift;
+}
+
+@keyframes fadeOutShift {
+  to { opacity: 0; transform: translateX(-12px); }
+}
+
+@keyframes fadeInShift {
+  from { opacity: 0; transform: translateX(16px); }
+}
+
+.stat-card,
+.service-card,
+.card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* ---------- 2. MODAL LAYANAN ---------- */
+.svc-modal-card {
+  width: min(560px, 100%);
+}
+
+.svc-head {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 28px 28px 22px;
+  border-bottom: 1px solid #eef2f7;
+}
+
+.svc-icon {
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  box-shadow: 0 10px 24px -12px rgba(15, 23, 42, 0.35);
+}
+
+.svc-head h2 {
+  font-family: var(--font-head);
+  font-size: 22px;
+  line-height: 1.25;
+}
+
+.svc-head p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+.svc-body {
+  padding: 24px 28px 28px;
+}
+
+.svc-long {
+  color: var(--text);
+  font-size: 15px;
+  margin-bottom: 20px;
+}
+
+.svc-body h4 {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: var(--ink);
+}
+
+.svc-features {
+  list-style: none;
+  display: grid;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.svc-features li {
+  position: relative;
+  padding-left: 30px;
+  font-size: 14px;
+  color: var(--text);
+  animation: riseIn 0.4s ease both;
+}
+
+.svc-features li:nth-child(2) { animation-delay: 0.05s; }
+.svc-features li:nth-child(3) { animation-delay: 0.1s; }
+.svc-features li:nth-child(4) { animation-delay: 0.15s; }
+.svc-features li:nth-child(5) { animation-delay: 0.2s; }
+
+.svc-features li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 4px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--sky-light);
+  background-image: linear-gradient(var(--blue), var(--blue));
+  background-size: 6px 3px;
+  background-position: 5px 8px;
+  background-repeat: no-repeat;
+  clip-path: circle(50%);
+}
+
+.svc-meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.svc-meta > div {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--sky-bg);
+}
+
+.svc-meta small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.svc-meta strong {
+  font-size: 15px;
+  color: var(--ink);
+}
+
+/* ---------- 3. LAYOUT ADMIN ---------- */
+#admin-root {
+  min-height: 100vh;
+  background: #f3f5fb;
+}
+
+.adm-shell {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  min-height: 100vh;
+}
+
+.adm-side {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 28px 18px;
+  background: #fff;
+  border-right: 1px solid #e8edf6;
+}
+
+.adm-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 8px;
+  margin-bottom: 30px;
+}
+
+.adm-brand .logo-mark {
+  width: 36px;
+  height: 36px;
+}
+
+.adm-brand .brand-text strong {
+  font-size: 20px;
+}
+
+.adm-group {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #94a3b8;
+  padding: 0 12px;
+  margin-bottom: 10px;
+}
+
+.adm-nav {
+  display: grid;
+  gap: 6px;
+}
+
+.adm-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 14px;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  color: #475569;
+  font-size: 15px;
+  font-weight: 500;
+  text-align: left;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.adm-nav-item:hover {
+  background: #f1f5ff;
+  color: var(--blue);
+  transform: translateX(3px);
+}
+
+.adm-nav-item.active {
+  background: var(--blue);
+  color: #fff;
+  box-shadow: 0 12px 24px -12px rgba(37, 99, 235, 0.7);
+}
+
+.adm-logout {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 0;
+  background: none;
+  color: var(--danger);
+  font-weight: 600;
+  font-size: 15px;
+  border-radius: 14px;
+}
+
+.adm-logout:hover {
+  background: #fef2f2;
+}
+
+.adm-main {
+  padding: 22px 32px 40px;
+  min-width: 0;
+}
+
+.adm-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 14px 18px;
+  margin-bottom: 26px;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 8px 24px -18px rgba(15, 23, 42, 0.25);
+}
+
+.adm-search {
+  flex: 1;
+  max-width: 420px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 16px;
+  height: 44px;
+  border-radius: 14px;
+  background: #f4f6fb;
+  color: #94a3b8;
+}
+
+.adm-search input {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  height: 100%;
+  box-shadow: none;
+}
+
+.adm-search input:focus {
+  box-shadow: none;
+  background: transparent;
+}
+
+.adm-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.adm-user strong {
+  display: block;
+  font-size: 15px;
+}
+
+.adm-user small {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.adm-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #60a5fa, #2563eb);
+  color: #fff;
+  font-family: var(--font-head);
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.adm-avatar.sm {
+  width: 34px;
+  height: 34px;
+  font-size: 14px;
+}
+
+.adm-page-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.adm-page-head h1 {
+  font-family: var(--font-head);
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.adm-page-head p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.adm-link {
+  border: 0;
+  background: none;
+  color: var(--blue);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.adm-link:hover {
+  text-decoration: underline;
+}
+
+/* Kartu umum */
+.adm-card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 22px 24px;
+  box-shadow: 0 10px 30px -22px rgba(15, 23, 42, 0.25);
+  border: 1px solid #eef2f8;
+  animation: riseIn 0.5s ease both;
+  margin-bottom: 20px;
+}
+
+.adm-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.adm-card-head h3 {
+  font-family: var(--font-head);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.adm-pill {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+/* Kartu statistik */
+.adm-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.adm-stat {
+  background: #fff;
+  border-radius: 20px;
+  padding: 20px 22px;
+  border: 1px solid #eef2f8;
+  box-shadow: 0 10px 30px -22px rgba(15, 23, 42, 0.25);
+  animation: riseIn 0.5s ease both;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.adm-stat:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 36px -22px rgba(37, 99, 235, 0.35);
+}
+
+.adm-stat:nth-child(2) { animation-delay: 0.05s; }
+.adm-stat:nth-child(3) { animation-delay: 0.1s; }
+.adm-stat:nth-child(4) { animation-delay: 0.15s; }
+
+.adm-stat-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.adm-arrow {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.adm-stat-value {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 16px 0 14px;
+}
+
+.adm-stat-value strong {
+  font-family: var(--font-head);
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.adm-stat-icon {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+
+.adm-stat-bar,
+.adm-mini-bar {
+  height: 6px;
+  border-radius: 999px;
+  background: #eef2f8;
+  overflow: hidden;
+}
+
+.adm-stat-bar span,
+.adm-mini-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.8s ease;
+}
+
+.adm-stat-pct {
+  text-align: right;
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+/* Baris chart */
+.adm-row {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  gap: 20px;
+}
+
+.adm-chart {
+  width: 100%;
+  height: auto;
+}
+
+.adm-grid {
+  stroke: #e5e9f2;
+  stroke-dasharray: 4 6;
+}
+
+.adm-axis {
+  font-size: 12px;
+  fill: var(--muted);
+  font-family: var(--font);
+}
+
+.adm-bar {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: growUp 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.adm-legend {
+  display: flex;
+  gap: 18px;
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.adm-legend i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  margin-right: 6px;
+}
+
+.adm-donut-wrap {
+  display: grid;
+  place-items: center;
+  margin: 6px 0 16px;
+}
+
+.adm-donut {
+  width: 200px;
+  height: 200px;
+}
+
+.adm-donut circle {
+  transition: stroke-dasharray 0.8s ease;
+}
+
+.adm-donut-label {
+  font-size: 12px;
+  fill: var(--muted);
+}
+
+.adm-donut-value {
+  font-family: var(--font-head);
+  font-size: 22px;
+  font-weight: 700;
+  fill: var(--ink);
+}
+
+.adm-legend-stack {
+  display: grid;
+  gap: 12px;
+}
+
+.adm-legend-row {
+  display: grid;
+  grid-template-columns: 90px 1fr 42px;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.adm-legend-row strong {
+  text-align: right;
+  font-size: 14px;
+}
+
+/* Tabel */
+.adm-table-wrap {
+  overflow-x: auto;
+}
+
+.adm-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.adm-table th {
+  text-align: left;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 13px;
+  padding: 12px 14px;
+  border-bottom: 1px solid #eef2f7;
+  white-space: nowrap;
+}
+
+.adm-table td {
+  padding: 14px;
+  border-bottom: 1px solid #f1f5f9;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.adm-table tbody tr {
+  transition: background 0.2s ease;
+}
+
+.adm-table tbody tr:hover {
+  background: #f8faff;
+}
+
+.adm-person {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.adm-person strong {
+  display: block;
+  font-weight: 600;
+}
+
+.adm-person small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.adm-wa {
+  color: var(--blue);
+  font-weight: 500;
+}
+
+.adm-wa:hover {
+  text-decoration: underline;
+}
+
+.adm-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.adm-btn {
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  transition: transform 0.15s ease, background 0.2s ease;
+}
+
+.adm-btn:hover {
+  transform: translateY(-1px);
+}
+
+.adm-btn.ok {
+  color: var(--blue);
+  border-color: #bfdbfe;
+  background: var(--sky-bg);
+}
+
+.adm-btn.warn {
+  color: #b45309;
+  border-color: #fde68a;
+  background: #fffbeb;
+}
+
+.adm-btn.danger {
+  color: var(--danger);
+  border-color: #fecaca;
+  background: #fef2f2;
+}
+
+.badge-done {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.adm-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.adm-tab {
+  padding: 8px 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+  transition: all 0.2s ease;
+}
+
+.adm-tab span {
+  display: inline-block;
+  min-width: 22px;
+  padding: 0 6px;
+  margin-left: 4px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.adm-tab:hover {
+  border-color: #93c5fd;
+  color: var(--blue);
+}
+
+.adm-tab.active {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #fff;
+}
+
+.adm-tab.active span {
+  background: rgba(255, 255, 255, 0.25);
+  color: #fff;
+}
+
+.adm-foot {
+  margin-top: 14px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.adm-empty {
+  padding: 40px 12px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* Kartu layanan admin */
+.adm-svc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.adm-svc {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 0;
+}
+
+.adm-svc-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.adm-svc-head h3 {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.adm-svc-head small {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.adm-svc-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.adm-svc p {
+  color: var(--text);
+  font-size: 14px;
+  margin-bottom: 14px;
+}
+
+.adm-svc-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.adm-svc-meta span {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.adm-svc .adm-btn {
+  align-self: flex-start;
+  padding: 10px 18px;
+  font-size: 13px;
+  margin-top: auto;
+}
+
+/* Modal editor admin */
+.adm-modal-card {
+  width: min(600px, 100%);
+  padding: 26px 28px;
+}
+
+.adm-modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+  padding-right: 0;
+}
+
+.adm-modal-head h3 {
+  font-family: var(--font-head);
+  font-size: 19px;
+}
+
+.adm-modal-card .modal-close {
+  position: static;
+}
+
+.adm-form {
+  display: grid;
+  gap: 14px;
+}
+
+.adm-form label {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #475569;
+}
+
+.adm-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.adm-form-error {
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #fef2f2;
+  color: var(--danger);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.adm-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.adm-form-actions .btn {
+  padding: 11px 22px;
+}
+
+/* ---------- 4. RESPONSIVE ADMIN ---------- */
+@media (max-width: 1200px) {
+  .adm-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .adm-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .adm-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .adm-side {
+    position: static;
+    height: auto;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 14px 16px;
+  }
+
+  .adm-brand {
+    margin-bottom: 0;
+    padding: 0;
+  }
+
+  .adm-group {
+    display: none;
+  }
+
+  .adm-nav {
+    display: flex;
+    flex: 1;
+    overflow-x: auto;
+    gap: 6px;
+  }
+
+  .adm-nav-item {
+    width: auto;
+    white-space: nowrap;
+    padding: 10px 14px;
+  }
+
+  .adm-logout {
+    margin-top: 0;
+    padding: 10px 12px;
+  }
+
+  .adm-main {
+    padding: 18px 16px 40px;
+  }
+
+  .adm-svc-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .adm-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .adm-top {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .adm-search {
+    max-width: none;
+  }
+
+  .adm-user {
+    justify-content: flex-end;
+  }
+
+  .adm-form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .svc-meta {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ---------- 5. LOGO KLIEN ---------- */
+.partner-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 18px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.partner-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 118px;
+  padding: 18px 14px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.partner-logo:hover {
+  transform: translateY(-4px);
+  border-color: #93c5fd;
+  box-shadow: 0 18px 30px -20px rgba(37, 99, 235, 0.4);
+}
+
+.partner-logo img {
+  max-width: 100%;
+  max-height: 60px;
+  object-fit: contain;
+}
+
+.partner-logo span {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  text-align: center;
+}
+
+.partner-logo.no-logo span {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+
+/* ---------- 6. LOGO CADANGAN DI KARTU PROJECT ---------- */
+.project-media img.is-logo,
+.modal-media img.is-logo {
+  top: 50%;
+  left: 50%;
+  right: auto;
+  bottom: auto;
+  transform: translate(-50%, -50%);
+  width: auto;
+  height: auto;
+  max-width: 55%;
+  max-height: 55%;
+  object-fit: contain;
+  padding: 18px 22px;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 14px 30px -18px rgba(37, 99, 235, 0.45);
+}
+
+.project-media:has(img.is-logo) .media-placeholder,
+.modal-media:has(img.is-logo) .media-placeholder {
+  display: none;
+}
+
+/* ---------- 7. POPUP FILTER KATEGORI DI ATAS KARTU ---------- */
+.filter-bar {
+  position: relative;
+  z-index: 40;
+}
+
+.popover {
+  z-index: 60;
+}
+
+/* ---------- 8. PASTIKAN POPUP KATEGORI SELALU DI ATAS KARTU PROJECT ---------- */
+.page-hero {
+  position: relative;
+  z-index: 40;
+}
+
+.project-grid {
+  position: relative;
+  z-index: 1;
+}
+
+.popover {
+  z-index: 60;
+}
+
+
+/* ---------- 9. LAYANAN: KARTU TERBUKA DI TEMPAT ---------- */
+.service-grid {
+  align-items: start;
+}
+
+.service-card {
+  cursor: pointer;
+  text-align: center;
+}
+
+.service-card .service-body {
+  align-items: center;
+  text-align: center;
+}
+
+.service-card .service-body h3 {
+  font-size: 16px;
+  color: var(--ink);
+  transition: color 0.25s ease;
+}
+
+.service-card.selected {
+  border-color: #60a5fa;
+  box-shadow: 0 24px 44px -24px rgba(37, 99, 235, 0.45);
+}
+
+.service-card.selected .service-body h3 {
+  color: var(--blue);
+}
+
+.service-desc {
+  margin-top: 12px;
+  animation: riseIn 0.4s ease both;
+}
+
+.service-desc p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted);
+  margin-bottom: 14px;
+  flex: none;
+}
+
+.service-card .service-link {
+  margin-top: 0;
+  font-size: 13px;
+}
+
+.appt-desc {
+  max-width: 640px;
+  margin: 10px auto 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* ---------- 10. FORM DETAIL KONSULTASI ---------- */
+.book-modal-card {
+  width: min(760px, 100%);
+  padding: 28px 30px;
+}
+
+.book-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  margin-bottom: 22px;
+  padding-right: 36px;
+  flex-wrap: wrap;
+}
+
+.book-head h2 {
+  font-family: var(--font-head);
+  font-size: 22px;
+  line-height: 1.3;
+  max-width: 400px;
+}
+
+.book-lead {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 8px;
+  max-width: 400px;
+}
+
+.book-schedule {
+  min-width: 240px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--sky-light);
+}
+
+.book-schedule small {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--blue-dark);
+}
+
+.book-schedule strong {
+  display: block;
+  font-size: 14px;
+  margin: 4px 0 6px;
+}
+
+.book-schedule .book-mode,
+.book-schedule .book-service {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.book-service {
+  margin-top: 2px;
+  font-weight: 600;
+  color: var(--blue-dark);
+}
+
+.book-mode i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+}
+
+.book-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.book-label-row label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.book-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--sky-bg);
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+#bmNotes {
+  min-height: 200px;
+  resize: vertical;
+}
+
+.book-tip-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+#bmCount.over {
+  color: var(--danger);
+  font-weight: 700;
+}
+
+.book-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.book-actions .btn {
+  padding: 13px 22px;
+  font-size: 14px;
+}
+
+#bmConfirm {
+  flex: 1;
+}
+
+@media (max-width: 640px) {
+  .book-modal-card {
+    padding: 22px;
+  }
+
+  .book-head {
+    flex-direction: column;
+  }
+
+  .book-schedule {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .book-tip-row {
+    flex-direction: column;
+  }
+
+  .book-actions {
+    flex-direction: column-reverse;
+  }
+}
+
+
+/* ---------- 11. MODE HANYA ONLINE ---------- */
+#modeToggle {
+  grid-template-columns: 1fr;
+}
+
+/* ---------- 12. TAHAP BOOKING, RIWAYAT, LAPORAN ---------- */
+.badge-waiting {
+  background: #fff7ed;
+  color: #c2410c;
+}
+
+.badge-process {
+  background: #f3e8ff;
+  color: #7e22ce;
+}
+
+.adm-sub {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.adm-modal-card.wide {
+  width: min(820px, 100%);
+  padding: 26px 28px;
+}
+
+.adm-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.adm-info {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #f8fafc;
+  border: 1px solid #eef2f7;
+  display: grid;
+  gap: 4px;
+}
+
+.adm-info small {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.adm-info strong {
+  font-size: 15px;
+}
+
+.adm-info span {
+  color: var(--text);
+  font-size: 13px;
+}
+
+.adm-block {
+  margin-bottom: 18px;
+}
+
+.adm-block h4,
+.adm-progress-form h4 {
+  font-family: var(--font-head);
+  font-size: 15px;
+  margin-bottom: 10px;
+}
+
+.adm-note {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--sky-bg);
+  border: 1px solid #dbeafe;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--ink);
+  min-height: 60px;
+}
+
+.adm-timeline {
+  list-style: none;
+  position: relative;
+  display: grid;
+  gap: 14px;
+  padding-left: 4px;
+}
+
+.adm-timeline::before {
+  content: "";
+  position: absolute;
+  left: 9px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: #e2e8f0;
+}
+
+.adm-tl-item {
+  position: relative;
+  display: flex;
+  gap: 14px;
+}
+
+.adm-tl-dot {
+  position: relative;
+  z-index: 1;
+  width: 12px;
+  height: 12px;
+  margin-top: 6px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #94a3b8;
+  box-shadow: 0 0 0 4px #fff;
+  margin-left: 4px;
+}
+
+.adm-tl-dot.badge-pending { background: #f59e0b; }
+.adm-tl-dot.badge-waiting { background: #ea580c; }
+.adm-tl-dot.badge-confirmed { background: #2563eb; }
+.adm-tl-dot.badge-process { background: #9333ea; }
+.adm-tl-dot.badge-done { background: #16a34a; }
+.adm-tl-dot.badge-cancelled { background: #ef4444; }
+
+.adm-tl-body {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #f8fafc;
+  border: 1px solid #eef2f7;
+}
+
+.adm-tl-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.adm-tl-top small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.adm-tl-body p {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--text);
+  white-space: pre-wrap;
+}
+
+.adm-proof-img {
+  margin-top: 10px;
+  max-width: 220px;
+  max-height: 160px;
+  object-fit: contain;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+
+.adm-proof-file {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid #bfdbfe;
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.adm-progress-form {
+  padding-top: 18px;
+  border-top: 1px solid #eef2f7;
+}
+
+.adm-stage-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.adm-stage-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: #f8fafc;
+  border: 1px solid #eef2f7;
+}
+
+.adm-stage-chip strong {
+  font-family: var(--font-head);
+  font-size: 18px;
+}
+
+@media (max-width: 640px) {
+  .adm-detail-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.adm-note-cell {
+  max-width: 260px;
+  white-space: normal;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+/* ---------- 13. POP-UP BISA DI-SCROLL & FORM BISA DIPAKAI ---------- */
+.modal-card,
+.adm-modal-card {
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.adm-kind {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--sky-bg);
+  color: var(--blue);
+  font-size: 11px;
+  font-weight: 600;
+  vertical-align: middle;
+}
+
+.adm-progress-form input[type="file"] {
+  padding: 10px 14px;
+  background: #fff;
+}
+
+.adm-progress-form textarea,
+.adm-progress-form select {
+  min-height: 0;
+}
+
+/* ---------- 14. REKAP KLIEN ---------- */
+.adm-recap-booking {
+  margin-bottom: 18px;
+}
+
+.adm-recap-booking h5 {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.adm-file-list {
+  list-style: none;
+  display: grid;
+  gap: 12px;
+}
+
+.adm-file-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #f8fafc;
+  border: 1px solid #eef2f7;
+}
+
+.adm-file-meta {
+  min-width: 0;
+  flex: 1;
+}
+
+.adm-file-meta strong {
+  display: block;
+  font-size: 14px;
+  word-break: break-all;
+}
+
+.adm-file-meta p {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.adm-file-item > div:last-child {
+  flex-shrink: 0;
+}
+
+@media (max-width: 640px) {
+  .adm-file-item {
+    flex-direction: column;
+  }
+}
+
+/* ---------- 15. CRUD LAYANAN ---------- */
+.adm-head-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.adm-svc .adm-actions {
+  margin-top: auto;
+}
+
+/* ---------- 16. PRATINJAU LAYANAN = TAMPILAN HOME ---------- */
+.adm-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 22px;
+  align-items: start;
+}
+
+.adm-preview-item {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.adm-preview-item .service-card {
+  pointer-events: none;
+  transform: none;
+}
+
+/* ---------- 17. PRATINJAU BAGIAN HOME DI DASHBOARD ---------- */
+.adm-build-preview {
+  padding: 36px 28px 40px;
+}
+
+.adm-build-head {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.adm-build-head .section-title {
+  margin-bottom: 10px;
+}
+
+.adm-build-head .section-sub {
+  margin-bottom: 0;
+}
+
+.adm-card-desc {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* ---------- 18. FOTO LAYANAN ---------- */
+.service-visual {
+  position: relative;
+  overflow: hidden;
+}
+
+.service-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.adm-photo-field {
+  display: grid;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #475569;
+}
+
+.adm-photo-thumb {
+  width: 100%;
+  max-height: 150px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+}
+
+.adm-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.adm-check input {
+  width: auto;
+}
+
+/* ---------- 19. TOMBOL KEMBALI KE WEBSITE ---------- */
+.adm-back {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 22px;
+  padding: 11px 14px;
+  border-radius: 14px;
+  background: var(--sky-bg);
+  color: var(--blue);
+  font-size: 14px;
+  font-weight: 600;
+  border: 1px solid #bfdbfe;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.adm-back:hover {
+  background: var(--sky-light);
+  transform: translateX(-3px);
+}
+
+/* ---------- 20. HALAMAN APPOINTMENT SESUAI MOCKUP ---------- */
+.appt-header,
+.booking-grid {
+  width: min(820px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+.appt-header {
+  padding: 40px 0 26px;
+  text-align: left;
+}
+
+.appt-header .appt-title {
+  font-size: clamp(40px, 5.2vw, 60px);
+  font-weight: 800;
+}
+
+.appt-header .appt-desc {
+  text-align: left;
+  margin: 16px 0 0;
+  max-width: 560px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text);
+}
+
+.booking-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+  padding-bottom: 80px;
+}
+
+.booking-grid .card {
+  padding: 22px 20px;
+  border-radius: 22px;
+  display: flex;
+  flex-direction: column;
+}
+
+.booking-grid .card:last-child {
+  grid-column: auto;
+}
+
+.booking-grid .card-title {
+  font-size: 17px;
+}
+
+.booking-grid .card-sub {
+  font-size: 12px;
+  margin: 4px 0 18px;
+}
+
+.booking-grid .cal-header {
+  margin: 4px 0 14px;
+}
+
+.booking-grid .btn-lg {
+  margin-top: auto;
+}
+
+.booking-grid .summary {
+  margin-top: 18px;
+  padding: 14px 16px;
+}
+
+.summary-select {
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%230f172a' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 0 center;
+  border: 0;
+  border-radius: 0;
+  padding: 0 18px 0 0;
+  width: 100%;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.summary-select:focus {
+  box-shadow: none;
+  background-color: transparent;
+}
+
+.summary p {
+  margin-top: 4px;
+  font-size: 12px;
+}
+
+.appt-list {
+  min-height: 0;
+  flex: 1;
+}
+
+.appt-card {
+  padding: 14px;
+  margin-bottom: 14px;
+  border: 1px solid #eef2f7;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 6px 18px -16px rgba(15, 23, 42, 0.25);
+}
+
+.appt-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.appt-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.appt-title-row h4 {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.appt-title-row .appt-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.appt-top .badge {
+  font-size: 11px;
+  padding: 3px 9px;
+  white-space: nowrap;
+}
+
+.appt-desc-box {
+  padding: 8px 10px;
+  border: 1px solid #eef2f7;
+  border-radius: 10px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--muted);
+  display: block;
+  max-height: 3em;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.appt-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--text);
+}
+
+.appt-links {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.appt-mail {
+  color: var(--blue);
+  font-weight: 600;
+  font-size: 11px;
+}
+
+.appt-mail:hover {
+  text-decoration: underline;
+}
+
+.appt-links .link-btn {
+  font-size: 11px;
+  color: var(--danger);
+}
+
+.booking-grid #viewAllBtn {
+  margin-top: 6px;
+  padding: 11px 18px;
+  font-size: 14px;
+}
+
+.booking-grid .slot-grid {
+  gap: 8px;
+}
+
+.booking-grid .slot {
+  padding: 10px 0;
+  font-size: 14px;
+}
+
+.booking-grid .cal-day {
+  width: 34px;
+  height: 34px;
+  font-size: 13px;
+}
+
+.booking-grid .calendar-grid {
+  row-gap: 4px;
+}
+
+.booking-grid .cal-head {
+  font-size: 11px;
+}
+
+@media (max-width: 900px) {
+  .booking-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- 21. DIALOG LUPA & GANTI PASSWORD ---------- */
+.auth-modal-card {
+  width: min(440px, 100%);
+  padding: 30px 28px;
+}
+
+.auth-modal-body h2 {
+  font-family: var(--font-head);
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.auth-modal-text {
+  font-size: 14px;
+  color: var(--text);
+  margin-bottom: 16px;
+  line-height: 1.6;
+}
+
+.auth-modal-body form {
+  display: grid;
+  gap: 12px;
+}
+
+.auth-modal-body .submit-btn {
+  margin-top: 8px;
+}
+
+.auth-resend {
+  justify-self: center;
+  margin-top: 4px;
+}
+
+
+/* ---------- JADWAL ADMIN ---------- */
+.adm-av-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.av-slots {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.av-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 12px 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  transition: all 0.2s ease;
+}
+
+.av-slot strong {
+  font-size: 15px;
+}
+
+.av-slot small {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.av-slot.open:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.av-slot.blocked {
+  background: #fef2f2;
+  border-color: #fecaca;
+}
+
+.av-slot.blocked small {
+  color: #b91c1c;
+  font-weight: 600;
+}
+
+.av-slot.booked {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+  color: var(--blue);
+}
+
+.av-slot:disabled {
+  cursor: not-allowed;
+}
+
+.cal-day.has-block {
+  position: relative;
+}
+
+.cal-day.has-block i {
+  position: absolute;
+  bottom: 3px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #ef4444;
+}
+
+@media (max-width: 900px) {
+  .adm-av-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- REVISI DESAIN FIGMA ---------- */
+
+/* ---------- 1. HEADER: transparan, tidak ada latar putih ---------- */
+.navbar {
+  background: transparent;
+}
+
+/* ---------- 2. LOGO ---------- */
+.brand-logo {
+  height: 44px;
+  width: auto;
+}
+
+.auth-logo-img {
+  height: 64px;
+  width: auto;
+  margin: 0 auto;
+}
+
+/* ---------- 3. HERO: foto passive income + gradasi biru ---------- */
+.hero {
+  margin-top: -96px;
+  padding: 150px 0 110px;
+  background:
+    linear-gradient(90deg, rgba(219, 234, 254, 0.98) 0%, rgba(191, 219, 254, 0.9) 38%, rgba(96, 165, 250, 0.45) 75%, rgba(37, 99, 235, 0.25) 100%),
+    url('../assets/passive income home.jpeg') center / cover no-repeat;
+}
+
+.hero-visual {
+  display: none;
+}
+
+.hero-grid {
+  grid-template-columns: 1fr;
+  max-width: 720px;
+}
+
+.hero h1 {
+  color: #0f172a;
+}
+
+/* ---------- 4. KARTU LAYANAN: gambar dari assets ---------- */
+.service-visual {
+  height: 170px;
+  background: #e8f1ff;
+}
+
+.service-photo {
+  object-fit: contain;
+  padding: 14px;
+}
+
+/* ---------- 5. TRUSTED BY HAPPY CLIENTS: seperti desain ---------- */
+.partner-grid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 26px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.partner-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 34px 48px;
+}
+
+.partner-logo {
+  width: 110px;
+  height: 56px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease, filter 0.3s ease;
+  filter: grayscale(20%);
+}
+
+.partner-logo img {
+  max-height: 52px;
+  max-width: 110px;
+  object-fit: contain;
+}
+
+.partner-logo:hover {
+  transform: translateY(-4px) scale(1.06);
+  filter: none;
+  border: 0;
+  box-shadow: none;
+}
+
+.partner-logo span {
+  display: none;
+}
+
+.partner-logo.no-logo {
+  width: auto;
+  height: auto;
+  padding: 10px 14px;
+}
+
+.partner-logo.no-logo span {
+  display: inline;
+  font-size: 15px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.partner-more {
+  margin-top: 30px;
+  text-align: center;
+  font-family: var(--font-head);
+  font-size: 22px;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+/* ---------- 6. PORTOFOLIO: kartu baru ---------- */
+.project-card {
+  cursor: default;
+}
+
+.project-media {
+  height: 230px;
+  background: linear-gradient(180deg, #cfe3ff 0%, #eaf3ff 100%);
+  padding: 0;
+}
+
+.project-media img {
+  object-fit: contain;
+  padding: 16px;
+  transition: transform 0.5s ease;
+}
+
+.project-body {
+  padding: 18px 20px 20px;
+}
+
+.client {
+  align-items: center;
+}
+
+.client-logo-img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  border-radius: 10px;
+  background: #fff;
+  flex-shrink: 0;
+}
+
+.client small {
+  font-size: 12px;
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+.client h3 {
+  font-size: 15px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+/* Hilangkan kategori tampilan lama di sudut gambar (sudah tidak dipakai) */
+.project-media .tag {
+  display: none;
+}
+
+/* ---------- 7. FOOTER: ikon WhatsApp ---------- */
+.wa-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.wa-icon {
+  color: #25d366;
+  flex-shrink: 0;
+}
+
+/* ---------- 8. DIALOG PENGINGAT JADWAL ---------- */
+.reminder-card {
+  width: min(460px, 100%);
+  padding: 28px 26px 24px;
+}
+
+.reminder-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+  padding-right: 30px;
+}
+
+.reminder-bell {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: var(--sky-light);
+  color: var(--blue);
+  animation: bellRing 1.6s ease-in-out 0.4s 2;
+  transform-origin: top center;
+}
+
+.reminder-head h2 {
+  font-family: var(--font-head);
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+.reminder-head p {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.reminder-list {
+  list-style: none;
+  display: grid;
+  gap: 12px;
+  max-height: 340px;
+  overflow-y: auto;
+  margin-bottom: 20px;
+}
+
+.reminder-item {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  background: #f8fafc;
+  animation: riseCard 0.5s ease both;
+}
+
+.reminder-date {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #60a5fa, #2563eb);
+  color: #fff;
+}
+
+.reminder-date strong {
+  font-family: var(--font-head);
+  font-size: 20px;
+  line-height: 1;
+}
+
+.reminder-date small {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.reminder-info h4 {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 3px;
+}
+
+.reminder-info p {
+  font-size: 13px;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+/* ---------- 9. ANIMASI & HOVER ---------- */
+@keyframes riseCard {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes bellRing {
+  0%, 100% { transform: rotate(0deg); }
+  20% { transform: rotate(14deg); }
+  40% { transform: rotate(-12deg); }
+  60% { transform: rotate(8deg); }
+  80% { transform: rotate(-4deg); }
+}
+
+@keyframes shine {
+  from { transform: translateX(-120%) skewX(-20deg); }
+  to { transform: translateX(260%) skewX(-20deg); }
+}
+
+.project-card,
+.service-card {
+  animation: riseCard 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.35s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 30px 50px -24px rgba(37, 99, 235, 0.45);
+}
+
+.project-card:hover .project-media img {
+  transform: scale(1.06);
+}
+
+.service-card:hover {
+  transform: translateY(-8px);
+}
+
+.stat-card {
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-6px);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* Tombol: sudah ada efek naik; tambah efek tekan dan kilau */
+.btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: translateX(-120%) skewX(-20deg);
+  pointer-events: none;
+}
+
+.btn-primary:hover:not(:disabled)::after {
+  animation: shine 0.8s ease;
+}
+
+.chip,
+.nav-links a,
+.partner-chip {
+  transition: transform 0.25s ease, color 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+
+.chip:hover {
+  transform: translateY(-2px);
+}
+
+/* Hormati pengaturan "kurangi gerakan" di perangkat pengguna */
+@media (prefers-reduced-motion: reduce) {
+  .project-card,
+  .service-card,
+  .reminder-item,
+  .reminder-bell {
+    animation: none;
+  }
+}
+
+/* ---------- REVISI 2: LOGO KLIEN RAPI, HEADER PORTOFOLIO, FOOTER ---------- */
+.partner-grid {
+  max-width: 1040px;
+  gap: 36px;
+}
+
+.partner-row {
+  gap: 40px 56px;
+}
+
+.partner-logo {
+  width: 150px;
+  height: 64px;
+  transition: transform 0.3s ease;
+}
+
+.partner-logo img {
+  width: 150px;
+  height: 64px;
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+}
+
+/* Bagian atas halaman Portofolio ikut berwarna biru sampai ke header */
+.page-hero {
+  margin-top: -96px;
+  padding: 150px 0 24px;
+  background: linear-gradient(180deg, #cfe3ff 0%, #ffffff 100%);
+}
+
+/* Footer: copyright kiri, ikon sosial kanan */
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.footer-social {
+  display: flex;
+  gap: 16px;
+}
+
+.footer-social a {
+  color: #ffffff;
+  display: inline-flex;
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.footer-social a:hover {
+  color: #60a5fa;
+  transform: translateY(-3px);
+}
+
+/* ---------- REVISI 3: LOGO KLIEN 7-6 & BACKGROUND PORTOFOLIO ---------- */
+.partner-grid {
+  max-width: 1100px;
+  gap: 40px;
+}
+
+.partner-row {
+  gap: 36px;
+}
+
+.partner-logo {
+  width: 120px;
+  height: 56px;
+}
+
+.partner-logo img {
+  width: 120px;
+  height: 56px;
+  object-fit: contain;
+}
+
+/* Latar kartu portofolio: biru gradasi dengan pola titik halus */
+.project-media {
+  background:
+    radial-gradient(rgba(37, 99, 235, 0.22) 1.2px, transparent 1.4px) 0 0 / 16px 16px,
+    linear-gradient(180deg, #bfdbfe 0%, #dbeafe 100%);
+}
+
+/* ---------- REVISI 4: MENU PROFIL GAYA FIGMA ---------- */
+.dropdown {
+  width: 260px;
+  padding: 18px 10px 10px;
+  border-radius: 18px;
+}
+
+.dropdown-head {
+  padding: 4px 12px 14px;
+  border-bottom: 0;
+  margin-bottom: 4px;
+  display: grid;
+  gap: 4px;
+}
+
+.dd-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #94a3b8;
+  text-transform: uppercase;
+}
+
+.dropdown-head strong {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.role-pill {
+  justify-self: start;
+  margin-top: 4px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--sky-light);
+  color: var(--blue-dark);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.dd-divider {
+  height: 1px;
+  background: #eef2f7;
+  margin: 8px 10px;
+}
+
+.dropdown .dd-logout {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #e11d48;
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.dropdown .dd-logout:hover {
+  background: #fff1f2;
+  color: #e11d48;
+}
+
+/* Dialog: X dan tombol di dalamnya harus terlihat jelas */
+.auth-modal-card .modal-close,
+.modal-card > .modal-close {
+  top: 14px;
+  right: 14px;
+  cursor: pointer;
+}
+
+/* ---------- REVISI 5: PENGINGAT BOOKING ---------- */
+.reminder-item.late {
+  border-color: #fecaca;
+  background: #fff5f5;
+}
+
+.reminder-item.late .reminder-date {
+  background: linear-gradient(135deg, #f87171, #dc2626);
+}
+
+.reminder-late {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #b91c1c;
+}
+
+/* ---------- REVISI 6: DEADLINE, DETAIL SEMUA BOOKING, KARTU JANJI TEMU ---------- */
+.appt-top {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.appt-due {
+  margin: 0 0 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #1d4ed8;
+}
+
+.appt-due.late {
+  color: #b91c1c;
+}
+
+.adm-due {
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #1d4ed8;
+}
+
+.all-appt-card {
+  width: min(860px, 100%);
+  padding: 30px 30px 26px;
+}
+
+.all-appt-title {
+  font-family: var(--font-head);
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  padding-right: 40px;
+}
+
+.all-appt-list {
+  display: grid;
+  gap: 18px;
+  max-height: 70vh;
+  overflow-y: auto;
+  padding-right: 6px;
+}
+
+.all-appt-item {
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  padding: 22px;
+  background: #fff;
+}
+
+.all-appt-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.all-appt-title-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.all-appt-title-row h3 {
+  font-family: var(--font-head);
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.all-appt-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.all-appt-grid > div {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #f8fafc;
+  border: 1px solid #eef2f7;
+  display: grid;
+  gap: 2px;
+}
+
+.all-appt-grid small {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #94a3b8;
+}
+
+.all-appt-grid strong {
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.all-appt-grid strong.late {
+  color: #b91c1c;
+}
+
+.all-appt-grid span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.all-appt-block {
+  margin-bottom: 16px;
+}
+
+.all-appt-block h4 {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.all-appt-note {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text);
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #f8fafc;
+  border: 1px solid #eef2f7;
+}
+
+.detail-steps {
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+
+.detail-step {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid #eef2f7;
+  background: #fff;
+}
+
+.detail-step-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.detail-step-top strong {
+  font-size: 14px;
+}
+
+.detail-step-top small {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.detail-step p {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.detail-due {
+  color: #1d4ed8 !important;
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .all-appt-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- REVISI 7: DEADLINE DI DETAIL ---------- */
+.adm-deadline-card {
+  border: 1px solid #bfdbfe;
+  background: #eff6ff;
+  border-radius: 18px;
+  padding: 18px;
+  display: grid;
+  gap: 14px;
+}
+
+.adm-deadline-card.late {
+  border-color: #fecaca;
+  background: #fff5f5;
+}
+
+.adm-dl-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.adm-dl-top small {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.adm-dl-top strong {
+  font-size: 18px;
+  color: var(--ink);
+}
+
+.adm-dl-badge {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #dbeafe;
+  color: #1d4ed8;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.adm-dl-badge.late {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.adm-dl-badge.soon {
+  background: #fef9c3;
+  color: #a16207;
+}
+
+.adm-dl-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.adm-dl-date {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+
+.adm-dl-date label {
+  flex: 1;
+  min-width: 200px;
+}
+
+.adm-dl-hint {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* ---------- PERINGATAN DEADLINE LEWAT (sisi klien) ---------- */
+.due-warning {
+  display: grid;
+  gap: 2px;
+  margin: 0 0 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+  font-size: 12px;
+}
+
+.due-warning strong {
+  font-size: 13px;
+}
+
+/* ---------- REVISI 8: LATAR PORTOFOLIO, CELAH ATAS, WARNA DEADLINE ---------- */
+
+/* Motif titik dibuat sangat halus, gradasi biru tetap utama */
+.project-media {
+  background:
+    radial-gradient(rgba(37, 99, 235, 0.07) 1px, transparent 1.2px) 0 0 / 22px 22px,
+    linear-gradient(180deg, #c7dcff 0%, #e6f0ff 100%);
+}
+
+/* Celah putih di atas halaman diisi gradasi biru */
+body {
+  position: relative;
+}
+
+body::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 180px;
+  background: linear-gradient(180deg, #cfe3ff 0%, rgba(207, 227, 255, 0) 100%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Warna pengingat: biru = deadline berjalan, merah = lewat, kuning = belum ada deadline */
+.reminder-item.active {
+  border-color: #bfdbfe;
+  background: #f8fbff;
+}
+
+.reminder-item.active .reminder-date {
+  background: linear-gradient(135deg, #60a5fa, #2563eb);
+}
+
+.reminder-item.none {
+  border-color: #fde68a;
+  background: #fffbeb;
+}
+
+.reminder-item.none .reminder-date {
+  background: linear-gradient(135deg, #fbbf24, #d97706);
+}
+
+.reminder-none {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #a16207;
+}
+
+/* ---------- REVISI 9: FOTO HOME DINAIKKAN ---------- */
+/* Posisi foto dinaikkan ke bagian atas; gradasi biru tetap sama */
+.hero {
+  background-position: center top;
+  background-size: cover;
+}
+
+/* ---------- REVISI 10: HEADER MELAYANG, FOTO SAMPAI TEPI ATAS ---------- */
+/* Header tidak lagi ikut alur halaman, jadi foto hero bisa mulai dari tepi atas */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+}
+
+.hero,
+.page-hero {
+  margin-top: 0;
+}
+
+/* ---------- REVISI 11: FILTER EVENT (GALERI FOTO) ---------- */
+.event-grid {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+.event-card {
+  margin: 0;
+  padding: 22px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, #c7dcff 0%, #e6f0ff 100%);
+  box-shadow: 0 14px 30px -20px rgba(37, 99, 235, 0.45);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  animation: riseCard 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.event-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.45);
+}
+
+.event-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 26px 40px -20px rgba(37, 99, 235, 0.55);
+}
+
+@media (max-width: 640px) {
+  .event-grid {
+    grid-template-columns: 1fr;
+  }
+}

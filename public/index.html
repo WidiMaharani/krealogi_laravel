@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Krealogi Inovasi Digital</title>
+  <meta name="description" content="Krealogi Inovasi Digital - IT consulting partner untuk product design, pembuatan aplikasi, modernisasi sistem, dan training." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+
+  <!-- Sprite logo: dipakai di seluruh situs. Ganti path di sini jika ingin memakai logo resmi -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#2563eb" />
+        <stop offset="1" stop-color="#7dd3fc" />
+      </linearGradient>
+      <symbol id="logo-mark" viewBox="0 0 48 48">
+        <path d="M9 34 L24 9 L39 34" fill="none" stroke="url(#logoGrad)" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+        <path d="M5 38 Q24 52 43 38" fill="none" stroke="#facc15" stroke-width="5" stroke-linecap="round" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" aria-label="Krealogi Inovasi Digital - Beranda">
+        <img class="brand-logo" src="assets/logo/LogoKrealogi.png" alt="Krealogi Inovasi Digital" />
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home" data-link="home">Home</a>
+        <a href="#portfolio" data-link="portfolio">Portofolio</a>
+        <a href="#appointment" data-link="appointment">Appointment</a>
+      </nav>
+
+      <div class="nav-right">
+        <!-- Tampil saat belum login -->
+        <a href="#login" class="btn btn-pill btn-sm" id="loginBtn">Login/Regist</a>
+
+        <!-- Tampil saat sudah login -->
+        <div class="profile" id="profileWrap" hidden>
+          <button type="button" class="avatar" id="avatarBtn" aria-haspopup="true" aria-expanded="false" aria-label="Menu profil">K</button>
+          <div class="dropdown" id="profileMenu" hidden>
+            <div class="dropdown-head">
+              <small class="dd-label">SIGNED IN AS</small>
+              <strong id="profileName">User</strong>
+              <span class="role-pill" id="profileRole">Client</span>
+            </div>
+            <a href="#admin" id="adminLink" hidden>Dashboard Admin</a>
+            <a href="#appointment">Janji Temu Saya</a>
+            <button type="button" id="changePwBtn">Ganti Password</button>
+            <div class="dd-divider"></div>
+            <button type="button" class="danger dd-logout" id="logoutBtn">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+              Logout / Keluar
+            </button>
+          </div>
+        </div>
+
+        <button type="button" class="hamburger" id="hamburger" aria-label="Buka menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ================= HOME ================= -->
+    <section class="page" id="page-home">
+
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-text">
+            <h1>Your One-Stop <span class="accent">IT Consulting</span> Partner</h1>
+            <p>
+              We offer comprehensive technology solutions, from strategic planning and design to
+              development and ongoing support, all tailored to accelerate your business growth.
+              Our experience spans various industries, including finance, productivity, entertainment,
+              lifestyle, and e-commerce.
+            </p>
+            <div class="hero-actions">
+              <a href="#appointment" class="btn btn-primary">Booking</a>
+              <a href="#portfolio" class="btn btn-light">See Portofolio</a>
+            </div>
+          </div>
+
+          <div class="hero-visual" aria-hidden="true">
+            <div class="mock mock-main">
+              <div class="mock-top"><span></span><span></span><span></span></div>
+              <div class="mock-chart">
+                <i style="height:45%"></i><i style="height:70%"></i><i style="height:55%"></i>
+                <i style="height:85%"></i><i style="height:65%"></i><i style="height:95%"></i>
+              </div>
+            </div>
+            <div class="mock mock-card">
+              <span class="dot"></span>
+              <div>
+                <strong>Project Delivered</strong>
+                <small>Web · Android · iOS</small>
+              </div>
+            </div>
+            <div class="mock mock-rating">
+              <strong>4.5+</strong>
+              <small>App store rating</small>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <h2 class="section-title" id="buildTitle">What would you like to build today?</h2>
+          <p class="section-sub" id="buildSub">
+            A highly-experienced product engineering team and a modern, battle-tested approach
+            will empower you to create innovative applications that customers love.
+          </p>
+          <div class="service-grid" id="serviceGrid"></div>
+        </div>
+      </section>
+
+      <section class="stats">
+        <div class="container stats-inner">
+          <div class="stats-intro">
+            <h2>Thrive in any complexity of cases and years of product engineering experience to ensure a long-lasting impact.</h2>
+          </div>
+          <div class="stats-grid" id="statsGrid"></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <h2 class="section-title">Trusted by happy clients</h2>
+          <p class="section-sub">
+            We pride ourselves on our commitment to quality and customer satisfaction. We strive to
+            exceed our client's expectations at every step of the way.
+          </p>
+          <div class="partner-grid" id="partnerGrid"></div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ================= PORTFOLIO ================= -->
+    <section class="page" id="page-portfolio" hidden>
+      <header class="page-hero">
+        <div class="container">
+          <h1>Products we've built <span>with trusted clients</span></h1>
+          <p class="page-desc">
+            We pride ourselves on our commitment to quality and customer satisfaction. We strive to
+            exceed our client's expectations at every step of the way, delivering reliable, sustainable,
+            and loveable software solutions.
+          </p>
+
+          <div class="filter-bar">
+            <div class="chips" id="platformChips">
+              <button type="button" class="chip active" data-platform="All" aria-pressed="true">All</button>
+              <button type="button" class="chip" data-platform="Android" aria-pressed="false">Android</button>
+              <button type="button" class="chip" data-platform="iOS" aria-pressed="false">iOS</button>
+              <button type="button" class="chip" data-platform="Web" aria-pressed="false">Web</button>
+              <button type="button" class="chip" data-platform="Event" aria-pressed="false">Event</button>
+            </div>
+
+            <div class="category-wrap">
+              <button type="button" class="chip chip-solid" id="categoryBtn" aria-haspopup="true" aria-expanded="false">Category</button>
+              <div class="popover" id="categoryPanel" hidden>
+                <p class="popover-title">Filter by category</p>
+                <div id="categoryOptions"></div>
+                <button type="button" class="btn btn-primary btn-block" id="applyFilter">Apply filter</button>
+              </div>
+            </div>
+          </div>
+
+          <p class="result-count" id="projectCount"></p>
+        </div>
+      </header>
+
+      <div class="container project-grid" id="projectGrid"></div>
+    </section>
+
+    <!-- ================= APPOINTMENT ================= -->
+    <section class="page" id="page-appointment" hidden>
+      <div class="container appt-header">
+        <h1 class="appt-title">Book a <span>consultation</span></h1>
+        <p class="appt-desc">Schedule an exclusive 1-on-1 tech consultation session (45 Minutes) with Krealogi's Lead Software Architect &amp; IT Consultant. We're ready to dive into your system architecture, cloud modernization strategy, and digital product design comprehensively.</p>
+      </div>
+
+      <form class="container booking-grid" id="bookingForm" novalidate>
+
+        <!-- Kolom 1: kalender -->
+        <div class="card">
+          <div class="cal-header">
+            <button type="button" class="icon-btn" id="calPrev" aria-label="Previous month">&#8249;</button>
+            <strong id="calTitle"></strong>
+            <button type="button" class="icon-btn" id="calNext" aria-label="Next month">&#8250;</button>
+          </div>
+          <div class="calendar-grid" id="calGrid"></div>
+        </div>
+
+        <!-- Kolom 2: jadwal & konfirmasi -->
+        <div class="card">
+          <h3 class="card-title">Available Time Slots</h3>
+          <p class="card-sub" id="slotDate"></p>
+
+          <div class="segmented single-segment" id="modeToggle">
+            <button type="button" data-mode="Online" class="active" aria-pressed="true">Online</button>
+          </div>
+
+          <div class="slot-grid" id="slotGrid"></div>
+
+          <div class="summary">
+            <select id="serviceSelect" class="summary-select" aria-label="Pilih layanan"></select>
+            <p id="summaryDetail"></p>
+          </div>
+
+          <p class="error-text" id="bookingError"></p>
+
+          <button type="submit" class="btn btn-primary btn-block btn-lg">Confirm Booking</button>
+        </div>
+
+        <!-- Kolom 3: janji temu -->
+        <div class="card">
+          <h3 class="card-title">Your Appointments</h3>
+          <p class="card-sub">Manage your upcoming and past consultations</p>
+
+          <div class="segmented" id="apptTabs">
+            <button type="button" data-tab="upcoming" class="active" aria-pressed="true">Upcoming</button>
+            <button type="button" data-tab="past" aria-pressed="false">Past</button>
+          </div>
+
+          <div class="appt-list" id="apptList"></div>
+
+          <button type="button" class="btn btn-outline btn-block" id="viewAllBtn">View all appointments</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ================= LOGIN ================= -->
+    <section class="page" id="page-login" hidden>
+      <div class="auth-wrap">
+        <div class="auth-hero">
+          <h2>Hello!</h2>
+          <p>daftar dengan detail pribadi Anda untuk menggunakan semua fitur situs</p>
+          <a href="#signup" class="btn btn-light btn-sm-wide">SIGN UP</a>
+        </div>
+
+        <div class="auth-form-panel">
+          <div class="auth-form">
+            <div class="auth-logo">
+              <img class="auth-logo-img" src="assets/logo/LogoKrealogi.png" alt="Krealogi Inovasi Digital" />
+            </div>
+
+            <h2 class="auth-title">LOGIN</h2>
+
+            <form id="loginForm" novalidate>
+              <div class="field">
+                <label for="loginUser">Username*</label>
+                <input type="text" id="loginUser" class="pill" placeholder="Username" autocomplete="username" />
+              </div>
+              <div class="field">
+                <label for="loginPass">Password*</label>
+                <input type="password" id="loginPass" class="pill" placeholder="Password" autocomplete="current-password" />
+              </div>
+
+              <div class="forgot">
+                <button type="button" class="link-inline" id="forgotLink">Forgot Password?</button>
+              </div>
+
+              <p class="form-error" id="loginError" hidden></p>
+
+              <div class="divider"><span>or</span></div>
+
+              <button type="button" class="google-btn" id="googleBtn">
+                <span class="g-icon">G</span> Continue with Google
+              </button>
+
+              <button type="submit" class="submit-btn">LOGIN</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SIGN UP ================= -->
+    <section class="page" id="page-signup" hidden>
+      <div class="auth-wrap">
+        <div class="auth-form-panel">
+          <div class="auth-form">
+            <div class="auth-logo">
+              <img class="auth-logo-img" src="assets/logo/LogoKrealogi.png" alt="Krealogi Inovasi Digital" />
+            </div>
+
+            <h2 class="auth-title">SIGN UP</h2>
+
+            <form id="signupForm" novalidate>
+              <div class="field">
+                <label for="signupEmail">Email*</label>
+                <input type="email" id="signupEmail" class="pill" placeholder="Email" autocomplete="email" />
+              </div>
+              <div class="field">
+                <label for="signupUser">Username*</label>
+                <input type="text" id="signupUser" class="pill" placeholder="Username" autocomplete="username" />
+              </div>
+              <div class="field">
+                <label for="signupPass">Password*</label>
+                <input type="password" id="signupPass" class="pill" placeholder="Password" autocomplete="new-password" />
+              </div>
+              <div class="field">
+                <label for="signupConfirm">Konfirmasi Password*</label>
+                <input type="password" id="signupConfirm" class="pill" placeholder="Konfirmasi Password" autocomplete="new-password" />
+              </div>
+
+              <p class="form-error" id="signupError" hidden></p>
+
+              <button type="submit" class="submit-btn">SIGN UP</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="auth-hero flip">
+          <h2 class="welcome">Selamat Datang Kembali!</h2>
+          <p>masukkan data pribadi Anda untuk menggunakan semua fitur situs</p>
+          <a href="#login" class="btn btn-light btn-sm-wide">LOGIN</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= DASHBOARD ADMIN (diisi oleh admin.js) ================= -->
+  <div id="admin-root" hidden></div>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-lead">
+          Krealogi Inovasi Digital aspires to deliver satisfaction and business sustainability through
+          successful digital products and services to our clients in a long-term honest relationship.
+        </p>
+      </div>
+      <div class="footer-contact">
+        <p><strong>Office - Jakarta Pusat</strong></p>
+        <p>Menara Cakrawala Lt 12, Unit 1205A, Jl. M.H. Thamrin No. 9, Jakarta Pusat</p>
+        <p><a href="https://wa.me/6281290326850" target="_blank" rel="noopener" class="wa-link"><svg class="wa-icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg> +62 81 290326850</a></p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>&copy; Copyright <span id="year">2025</span> Krealogi Inovasi Digital</span>
+      <div class="footer-social">
+        <a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        </a>
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.9" fill="currentColor"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal penjelasan layanan -->
+  <div class="modal" id="serviceModal" hidden>
+    <div class="modal-card svc-modal-card" role="dialog" aria-modal="true" aria-labelledby="svcModalTitle">
+      <button type="button" class="modal-close" aria-label="Tutup">&times;</button>
+      <div id="serviceModalContent"></div>
+    </div>
+  </div>
+
+  <!-- Modal detail konsultasi (muncul setelah tekan Confirm Booking) -->
+  <div class="modal" id="bookModal" hidden>
+    <div class="modal-card book-modal-card" role="dialog" aria-modal="true" aria-labelledby="bmTitle">
+      <button type="button" class="modal-close" aria-label="Tutup">&times;</button>
+
+      <div class="book-head">
+        <div>
+          <h2 id="bmTitle">Ceritakan Kebutuhan Proyek &amp; Topik Konsultasi Anda</h2>
+          <p class="book-lead">Tuliskan secara bebas ide proyek, kendala arsitektur saat ini, stack teknologi, target timeline, atau pertanyaan spesifik yang ingin dibahas bersama konsultan kami (maksimal 5.000 kata).</p>
+        </div>
+        <div class="book-schedule">
+          <small>JADWAL DIPILIH</small>
+          <strong id="bmSchedule"></strong>
+          <span class="book-mode"><i></i><span id="bmMode"></span></span>
+          <span class="book-service" id="bmService"></span>
+        </div>
+      </div>
+
+      <div class="book-label-row">
+        <label for="bmNotes">Deskripsi Detail &amp; Pertanyaan Konsultasi</label>
+        <span class="book-pill">Maks. 5.000 kata</span>
+      </div>
+      <textarea id="bmNotes" rows="9" placeholder="Contoh: Kami ingin memodernisasi sistem ERP yang masih monolith..."></textarea>
+
+      <div class="book-tip-row">
+        <span>Tips: Makin spesifik kendala dan tech stack yang dicantumkan, makin mendalam rekomendasi arsitektur kami.</span>
+        <span id="bmCount">0 / 5.000 kata</span>
+      </div>
+
+      <p class="error-text" id="bmError"></p>
+
+      <div class="book-actions">
+        <button type="button" class="btn btn-light" id="bmBack">&larr; Ubah Jadwal</button>
+        <button type="button" class="btn btn-primary" id="bmConfirm">Confirm Consultation Booking &amp; Send Schedule &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dialog lupa password -->
+  <div class="modal" id="resetModal" hidden>
+    <div class="modal-card auth-modal-card" role="dialog" aria-modal="true" aria-labelledby="resetTitle">
+      <button type="button" class="modal-close" aria-label="Tutup">&times;</button>
+      <div class="auth-modal-body">
+        <h2 id="resetTitle">Reset Password</h2>
+
+        <form id="resetEmailForm" novalidate>
+          <p class="auth-modal-text">Masukkan email akun Anda. Kami akan mengirim kode reset ke email tersebut.</p>
+          <div class="field">
+            <label for="resetEmail">Email</label>
+            <input type="email" id="resetEmail" class="pill" placeholder="nama@email.com" autocomplete="email" />
+          </div>
+          <p class="form-error" id="resetEmailError" hidden></p>
+          <button type="submit" class="submit-btn">Kirim Kode</button>
+        </form>
+
+        <form id="resetCodeForm" novalidate hidden>
+          <p class="auth-modal-text">Kode reset sudah dikirim ke <strong id="resetSentTo"></strong>. Kode berlaku 15 menit.</p>
+          <div class="field">
+            <label for="resetCode">Kode 6 digit</label>
+            <input type="text" id="resetCode" class="pill" inputmode="numeric" maxlength="6" placeholder="123456" autocomplete="one-time-code" />
+          </div>
+          <div class="field">
+            <label for="resetNewPass">Password baru</label>
+            <input type="password" id="resetNewPass" class="pill" placeholder="Password baru" autocomplete="new-password" />
+          </div>
+          <div class="field">
+            <label for="resetNewPassConfirm">Konfirmasi password baru</label>
+            <input type="password" id="resetNewPassConfirm" class="pill" placeholder="Konfirmasi password baru" autocomplete="new-password" />
+          </div>
+          <p class="form-error" id="resetCodeError" hidden></p>
+          <button type="submit" class="submit-btn">Simpan Password Baru</button>
+          <button type="button" class="link-inline auth-resend" id="resetResend">Kirim ulang kode</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dialog ganti password (sudah login) -->
+  <div class="modal" id="pwModal" hidden>
+    <div class="modal-card auth-modal-card" role="dialog" aria-modal="true" aria-labelledby="pwTitle">
+      <button type="button" class="modal-close" aria-label="Tutup">&times;</button>
+      <div class="auth-modal-body">
+        <h2 id="pwTitle">Ganti Password</h2>
+        <form id="pwForm" novalidate>
+          <div class="field">
+            <label for="pwCurrent">Password lama</label>
+            <input type="password" id="pwCurrent" class="pill" autocomplete="current-password" />
+          </div>
+          <div class="field">
+            <label for="pwNew">Password baru</label>
+            <input type="password" id="pwNew" class="pill" autocomplete="new-password" />
+          </div>
+          <div class="field">
+            <label for="pwNewConfirm">Konfirmasi password baru</label>
+            <input type="password" id="pwNewConfirm" class="pill" autocomplete="new-password" />
+          </div>
+          <p class="form-error" id="pwError" hidden></p>
+          <button type="submit" class="submit-btn">Simpan Password</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pop-up detail semua booking (View all appointments) -->
+  <div class="modal" id="allApptModal" hidden>
+    <div class="modal-card all-appt-card" role="dialog" aria-modal="true" aria-labelledby="allApptTitle">
+      <button type="button" class="modal-close" aria-label="Tutup">&times;</button>
+      <h2 id="allApptTitle" class="all-appt-title">Detail Janji Temu Anda</h2>
+      <div class="all-appt-list" id="allApptList"></div>
+    </div>
+  </div>
+
+  <!-- Dialog pengingat jadwal (muncul setelah login) -->
+  <div class="modal" id="reminderModal" hidden>
+    <div class="modal-card reminder-card" role="dialog" aria-modal="true" aria-labelledby="reminderTitle">
+      <button type="button" class="modal-close" aria-label="Tutup">&times;</button>
+      <div class="reminder-head">
+        <span class="reminder-bell" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+        </span>
+        <div>
+          <h2 id="reminderTitle">Pengingat Jadwal Anda</h2>
+          <p>Berikut jadwal dan status booking Anda:</p>
+        </div>
+      </div>
+      <ul class="reminder-list" id="reminderList"></ul>
+      <button type="button" class="btn btn-primary btn-block" id="reminderOk">Mengerti</button>
+    </div>
+  </div>
+
+  <!-- Modal detail project -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button type="button" class="modal-close" data-close aria-label="Tutup">&times;</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- Notifikasi -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
