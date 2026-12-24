@@ -2,7 +2,7 @@ FROM php:8.2-apache
 
 # Ekstensi PHP yang dibutuhkan Laravel + MySQL, serta tool untuk Composer
 RUN apt-get update \
- && apt-get install -y --no-install-recommends git unzip \
+ && apt-get install -y --no-install-recommends git unzip libonig-dev \
  && docker-php-ext-install pdo_mysql mbstring bcmath opcache \
  && a2enmod rewrite \
  && rm -rf /var/lib/apt/lists/*
