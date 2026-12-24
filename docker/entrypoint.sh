@@ -1,24 +1,17 @@
 #!/bin/sh
 set -e
 
-cd /var/www/html
+# Pastikan Apache selalu mendengar di port 80
+echo "Listen 80" > /etc/apache2/ports.conf
 
-# Railway memberi port lewat variabel PORT; Apache harus mendengarkan di port itu
-PORT="${PORT:-80}"
-sed -i "s/^Listen 80$/Listen ${PORT}/" /etc/apache2/ports.conf
-sed -i "s/<VirtualHost \*:80>/<VirtualHost *:${PORT}>/" /etc/apache2/sites-available/000-default.conf
+# Pastikan hak akses folder storage & cache Laravel aman
+chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache /var/www/html/public/uploads 2>/dev/null || true
 
-# Volume (jika dipasang) bisa kosong dan milik root; pastikan folder ada dan bisa ditulis
-mkdir -p storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs \
-         bootstrap/cache public/uploads/proofs public/uploads/services
-chown -R www-data:www-data storage bootstrap/cache public/uploads
-
-# Hanya menjalankan migrasi yang belum tercatat (sessions).
-# Tabel lain sudah diimpor dari krealogi_railway.sql sebelum deploy pertama.
-php artisan migrate --force
-
+# Bersihkan dan cache ulang konfigurasi Laravel
+php artisan config:clear
 php artisan config:cache
 php artisan route:cache
 php artisan view:cache
 
+# Jalankan Apache di foreground
 exec apache2-foreground
